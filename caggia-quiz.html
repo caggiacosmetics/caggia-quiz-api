@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Qué necesita tu piel? — Caggia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --wine: #6B2737;
+    --gold: #C9A96E;
+    --cream: #FAF5EE;
+    --blush: #F2A98A;
+    --text: #2C1810;
+    --muted: #8B7355;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 56px 24px 0;
+  }
+  .header .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--wine);
+    margin-bottom: 18px;
+  }
+  .header h1 em {
+    font-style: italic;
+    font-weight: 300;
+  }
+  .header p {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 380px;
+    margin: 0 auto 40px;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    max-width: 480px;
+    margin: 0 auto 8px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 2px;
+    background: #E8DDD2;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--wine), var(--gold));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+  .progress-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  /* QUIZ CARD */
+  .quiz-container {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  .question-card {
+    background: #fff;
+    border-radius: 2px;
+    padding: 40px 36px;
+    box-shadow: 0 2px 24px rgba(107,39,55,0.07);
+    animation: fadeUp 0.35s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .question-number {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .question-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.25rem, 3.5vw, 1.6rem);
+    font-weight: 300;
+    line-height: 1.35;
+    color: var(--wine);
+    margin-bottom: 28px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    background: transparent;
+    border: 1px solid #E0D5C8;
+    border-radius: 2px;
+    padding: 14px 20px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1.45;
+    transition: all 0.18s ease;
+    position: relative;
+  }
+  .option-btn:hover {
+    border-color: var(--gold);
+    background: #FBF7F2;
+    color: var(--wine);
+  }
+  .option-btn.selected {
+    border-color: var(--wine);
+    background: #F9F0F2;
+    color: var(--wine);
+  }
+  .option-btn.selected::after {
+    content: '';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--wine);
+  }
+
+  /* NAVIGATION */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+  }
+  .btn-back {
+    background: none;
+    border: none;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    padding: 4px 0;
+    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-back:hover { color: var(--wine); }
+  .btn-next {
+    background: var(--wine);
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    padding: 13px 32px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.18s ease;
+  }
+  .btn-next:hover { background: #521e2a; }
+  .btn-next:disabled { background: #C8B9BC; cursor: not-allowed; }
+
+  /* RESULT */
+  .result-card {
+    background: #fff;
+    border-radius: 2px;
+    padding: 48px 36px;
+    box-shadow: 0 2px 24px rgba(107,39,55,0.07);
+    animation: fadeUp 0.35s ease both;
+    text-align: center;
+  }
+  .result-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .result-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 300;
+    color: var(--wine);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .result-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.75;
+    font-weight: 300;
+    max-width: 380px;
+    margin: 0 auto 36px;
+  }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 32px;
+  }
+
+  .rec-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .products-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .product-card {
+    border: 1px solid #E8DDD2;
+    border-radius: 2px;
+    padding: 16px 20px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--wine);
+  }
+  .product-sub {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-top: 2px;
+    letter-spacing: 0.04em;
+  }
+  .product-badge {
+    font-size: 10px;
+    background: #F9F0F2;
+    color: var(--wine);
+    border-radius: 20px;
+    padding: 4px 10px;
+    white-space: nowrap;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+  .product-badge.gold {
+    background: #FDF7EC;
+    color: #8B6520;
+  }
+
+  .btn-shop {
+    display: inline-block;
+    background: var(--wine);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 2px;
+    padding: 15px 40px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: background 0.18s ease;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-shop:hover { background: #521e2a; }
+
+  .restart-link {
+    display: block;
+    margin-top: 16px;
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .restart-link:hover { color: var(--wine); }
+
+  /* decorative line top */
+  .deco-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    margin: 0 auto 24px;
+  }
+
+  @media (max-width: 480px) {
+    .question-card, .result-card { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="deco-line"></div>
+  <div class="eyebrow">Caggia Cosmetics · Test de piel</div>
+  <h1>¿Qué necesita<br><em>tu piel, hoy?</em></h1>
+  <p>6 preguntas. Sin tecnicismos. Al final te decimos exactamente qué productos son para vos.</p>
+</div>
+
+<div class="progress-wrap" id="progressWrap" style="display:none">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel"></div>
+</div>
+
+<div class="quiz-container" id="quizContainer"></div>
+
+<script>
+const questions = [
+  {
+    q: "¿Cómo se siente tu piel al despertar, antes de lavarte la cara?",
+    opts: [
+      { text: "Tira, a veces pica un poco", score: { seca: 3 } },
+      { text: "Brilla bastante, especialmente en frente y nariz", score: { grasa: 3 } },
+      { text: "La frente y nariz brillan pero las mejillas tiran", score: { mixta: 3 } },
+      { text: "Se siente normal, ni seca ni grasa", score: { normal: 3 } },
+      { text: "Se irrita fácil, se enrojece o pica", score: { sensible: 3 } }
+    ]
+  },
+  {
+    q: "¿Cómo reacciona tu piel después de ducharte?",
+    opts: [
+      { text: "Queda muy reseca, casi áspera", score: { seca: 2 } },
+      { text: "A los 20 minutos ya brilla de nuevo", score: { grasa: 2 } },
+      { text: "Zona T grasa, mejillas normales o secas", score: { mixta: 2 } },
+      { text: "Se siente limpia y cómoda", score: { normal: 2 } },
+      { text: "Se irrita o enrojece con facilidad", score: { sensible: 2 } }
+    ]
+  },
+  {
+    q: "¿Qué frase describe mejor cómo se ve tu piel?",
+    opts: [
+      { text: "Opaca, a veces escamosa o apagada", score: { seca: 2 } },
+      { text: "Brillante, los poros se notan bastante", score: { grasa: 2 } },
+      { text: "Zona T brillante, resto más mate", score: { mixta: 2 } },
+      { text: "Bastante equilibrada", score: { normal: 2 } },
+      { text: "Reactiva — cambia con el estrés, el frío, los productos", score: { sensible: 2 } }
+    ]
+  },
+  {
+    q: "¿Con qué frecuencia aparecen granos o puntos negros?",
+    opts: [
+      { text: "Casi nunca — mi problema es más la resequedad", score: { seca: 1 } },
+      { text: "Seguido, especialmente en frente, nariz y mentón", score: { grasa: 2 } },
+      { text: "Solo en la zona T", score: { mixta: 1 } },
+      { text: "Rara vez", score: { normal: 2 } },
+      { text: "Cuando uso productos nuevos o cuando me estreso", score: { sensible: 2 } }
+    ]
+  },
+  {
+    q: "¿Qué etapa de vida estás atravesando?",
+    opts: [
+      { text: "Menopausia o perimenopausia", score: { seca: 2, sensible: 1 } },
+      { text: "Embarazo o período de lactancia", score: { sensible: 2 } },
+      { text: "Nada en particular, vida cotidiana", score: { normal: 1 } },
+      { text: "Mucho estrés o pocos horas de sueño", score: { sensible: 1, seca: 1 } },
+      { text: "Prefiero no decir / no aplica", score: { normal: 1 } }
+    ]
+  },
+  {
+    q: "¿Qué resultado querés ver en tu piel?",
+    opts: [
+      { text: "Hidratación profunda, que no tire más", score: { seca: 2 } },
+      { text: "Menos brillo y poros más finos", score: { grasa: 2 } },
+      { text: "Equilibrio — que cada zona esté bien", score: { mixta: 2 } },
+      { text: "Firmeza y luminosidad", score: { normal: 1, seca: 1 } },
+      { text: "Calmarla, que deje de reaccionar a todo", score: { sensible: 2 } }
+    ]
+  }
+];
+
+const results = {
+  seca: {
+    tipo: "Piel Seca",
+    desc: "Tu piel necesita hidratación profunda y nutrición sostenida. Los aceites naturales son tu mejor aliado — penetran sin obstruir y restauran la barrera lipídica que el agua sola no puede reponer.",
+    productos: [
+      { name: "Bunny Babe 250ml", sub: "Aceite corporal · Hidratación intensa", badge: "Esencial", badgeType: "" },
+      { name: "The Swan 500ml", sub: "Aceite de Jojoba · Para uso diario", badge: "Ideal para vos", badgeType: "gold" },
+      { name: "C4Derm Colágeno", sub: "Suplemento · Elasticidad desde adentro", badge: "Complemento", badgeType: "" }
+    ],
+    url: "https://caggiacosmetics.com/collections/all"
+  },
+  grasa: {
+    tipo: "Piel Grasa",
+    desc: "Contraintuitivamente, los aceites no empeoran la piel grasa — la regulan. Un aceite seco y ligero le indica a tu piel que deje de producir tanto sebo. Il Mare fue pensado para esto.",
+    productos: [
+      { name: "Il Mare", sub: "Aceite facial seco · Regula el sebo", badge: "Ideal para vos", badgeType: "gold" },
+      { name: "Calm & Care", sub: "Calmante · Para zonas reactivas", badge: "Complemento", badgeType: "" },
+      { name: "Gua Sha", sub: "Drenaje linfático · Reduce brillo", badge: "Ritual", badgeType: "" }
+    ],
+    url: "https://caggiacosmetics.com/collections/all"
+  },
+  mixta: {
+    tipo: "Piel Mixta",
+    desc: "Cada zona tiene sus propias necesidades. El secreto es usar productos que hidraten sin sobrecargar, aplicándolos donde más se necesitan.",
+    productos: [
+      { name: "Bunny Babe 250ml", sub: "Aceite corporal · Zonas secas y codos", badge: "Esencial", badgeType: "" },
+      { name: "Il Mare", sub: "Aceite facial · Solo en mejillas", badge: "Ideal para vos", badgeType: "gold" },
+      { name: "Gua Sha", sub: "Equilibrio y drenaje", badge: "Ritual", badgeType: "" }
+    ],
+    url: "https://caggiacosmetics.com/collections/all"
+  },
+  normal: {
+    tipo: "Piel Equilibrada",
+    desc: "Tus bases están bien — ahora es momento de mantenerla así y empezar a pensar en firmeza y luminosidad a largo plazo.",
+    productos: [
+      { name: "The Swan 500ml", sub: "Jojoba · Mantenimiento diario", badge: "Ideal para vos", badgeType: "gold" },
+      { name: "Bling Bling", sub: "Iluminador · Luminosidad inmediata", badge: "Favorito", badgeType: "" },
+      { name: "C4Derm Colágeno", sub: "Suplemento · Prevención y firmeza", badge: "Complemento", badgeType: "" }
+    ],
+    url: "https://caggiacosmetics.com/collections/all"
+  },
+  sensible: {
+    tipo: "Piel Sensible",
+    desc: "Tu piel necesita ingredientes limpios, sin fragancias agresivas ni químicos innecesarios. Los aceites naturales de Caggia no tienen irritantes — son justamente lo que tu piel está pidiendo.",
+    productos: [
+      { name: "Calm & Care", sub: "Calmante · Para pieles reactivas", badge: "Ideal para vos", badgeType: "gold" },
+      { name: "Bunny Babe 250ml", sub: "Aceite suave · Sin ingredientes agresivos", badge: "Esencial", badgeType: "" },
+      { name: "C4Derm Colágeno", sub: "Fortalece desde adentro", badge: "Complemento", badgeType: "" }
+    ],
+    url: "https://caggiacosmetics.com/collections/all"
+  }
+};
+
+let current = 0;
+let answers = [];
+const container = document.getElementById('quizContainer');
+const progressWrap = document.getElementById('progressWrap');
+const progressFill = document.getElementById('progressFill');
+const progressLabel = document.getElementById('progressLabel');
+
+function getResult() {
+  const scores = { seca: 0, grasa: 0, mixta: 0, normal: 0, sensible: 0 };
+  answers.forEach(idx => {
+    const q = questions[answers.indexOf(idx)];
+    // re-map via stored answer objects
+  });
+  // Use stored score objects
+  window._scores = window._scores || { seca: 0, grasa: 0, mixta: 0, normal: 0, sensible: 0 };
+  return Object.entries(window._scores).sort((a,b) => b[1]-a[1])[0][0];
+}
+
+function renderQuestion(idx) {
+  progressWrap.style.display = 'flex';
+  const pct = (idx / questions.length) * 100;
+  progressFill.style.width = pct + '%';
+  progressLabel.textContent = `${idx + 1} / ${questions.length}`;
+
+  const q = questions[idx];
+  let selected = answers[idx] !== undefined ? answers[idx] : null;
+
+  container.innerHTML = `
+    <div class="question-card">
+      <div class="question-number">Pregunta ${idx + 1}</div>
+      <div class="question-text">${q.q}</div>
+      <div class="options" id="opts">
+        ${q.opts.map((o, i) => `
+          <button class="option-btn ${selected === i ? 'selected' : ''}" data-i="${i}">${o.text}</button>
+        `).join('')}
+      </div>
+      <div class="nav-row">
+        ${idx > 0 ? `<button class="btn-back" id="btnBack">← Volver</button>` : `<span></span>`}
+        <button class="btn-next" id="btnNext" ${selected === null ? 'disabled' : ''}>
+          ${idx < questions.length - 1 ? 'Siguiente →' : 'Ver mi resultado'}
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll('.option-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      answers[idx] = parseInt(btn.dataset.i);
+      document.getElementById('btnNext').disabled = false;
+    });
+  });
+
+  document.getElementById('btnNext')?.addEventListener('click', () => {
+    const sel = answers[idx];
+    if (sel === null || sel === undefined) return;
+    // accumulate score
+    window._scores = window._scores || { seca: 0, grasa: 0, mixta: 0, normal: 0, sensible: 0 };
+    const scoreObj = q.opts[sel].score;
+    Object.entries(scoreObj).forEach(([k,v]) => { window._scores[k] = (window._scores[k]||0) + v; });
+
+    if (idx < questions.length - 1) {
+      current++;
+      renderQuestion(current);
+    } else {
+      renderResult();
+    }
+  });
+
+  document.getElementById('btnBack')?.addEventListener('click', () => {
+    // revert last score
+    const prevSel = answers[idx];
+    if (prevSel !== undefined) {
+      const scoreObj = q.opts[prevSel].score;
+      Object.entries(scoreObj).forEach(([k,v]) => { window._scores[k] = (window._scores[k]||0) - v; });
+    }
+    current--;
+    renderQuestion(current);
+  });
+}
+
+function renderResult() {
+  progressFill.style.width = '100%';
+  progressLabel.textContent = `Listo ✓`;
+
+  const tipo = getResult();
+  const r = results[tipo];
+
+  container.innerHTML = `
+    <div class="result-card">
+      <div class="result-tag">Tu resultado</div>
+      <div class="result-title">${r.tipo}</div>
+      <p class="result-desc">${r.desc}</p>
+      <div class="divider"></div>
+      <div class="rec-label">Productos recomendados para vos</div>
+      <div class="products-grid">
+        ${r.productos.map(p => `
+          <div class="product-card">
+            <div>
+              <div class="product-name">${p.name}</div>
+              <div class="product-sub">${p.sub}</div>
+            </div>
+            <div class="product-badge ${p.badgeType}">${p.badge}</div>
+          </div>
+        `).join('')}
+      </div>
+      <a href="${r.url}" class="btn-shop">Ver productos →</a>
+      <span class="restart-link" id="restart">Hacer el test de nuevo</span>
+    </div>
+  `;
+
+  document.getElementById('restart').addEventListener('click', () => {
+    current = 0;
+    answers = [];
+    window._scores = { seca: 0, grasa: 0, mixta: 0, normal: 0, sensible: 0 };
+    progressWrap.style.display = 'none';
+    renderQuestion(0);
+  });
+}
+
+window._scores = { seca: 0, grasa: 0, mixta: 0, normal: 0, sensible: 0 };
+renderQuestion(0);
+</script>
+</body>
+</html>
